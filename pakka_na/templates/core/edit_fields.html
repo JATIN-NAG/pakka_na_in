@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Edit Pakka Points · Pakka Na?{% endblock %}
+{% block content %}
+  <section class="intro-block compact">
+    <span class="eyebrow">Profile · Template {{ profile.template_version }}</span>
+    <h1>Edit Pakka Points</h1>
+    <p>Add the details your business needs. Required points appear as missing during Review.</p>
+  </section>
+
+  <form method="post" class="card field-builder" id="field-builder">
+    {% csrf_token %}
+    <div class="field-list" id="field-list">
+      {% for field in fields %}
+        <div class="field-row">
+          <input name="field_label" value="{{ field.label }}" aria-label="Field name">
+          <label class="required-toggle">
+            <input type="checkbox" name="required_field" value="{{ forloop.counter0 }}" {% if field.is_required %}checked{% endif %}>
+            <span>Required</span>
+          </label>
+        </div>
+      {% endfor %}
+    </div>
+    <button type="button" class="secondary wide" id="add-field">+ New field</button>
+    <button type="submit" class="primary wide">Save Pakka Points</button>
+    <a class="text-link centered" href="{% url 'home' %}">Cancel</a>
+    <p class="microcopy">Changes apply to new conversations. Saved summaries keep their existing fields.</p>
+  </form>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/setup.js' %}"></script>
+{% endblock %}

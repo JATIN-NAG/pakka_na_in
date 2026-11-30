@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pakka Na? logo options</title>
+  <style>
+    :root { color-scheme: light dark; font-family: Inter, system-ui, sans-serif; }
+    body { background:#160d20; color:#fff8ef; margin:0; padding:48px 24px; }
+    main { margin:auto; max-width:1060px; }
+    h1 { font-size:clamp(2rem,6vw,4rem); letter-spacing:-.05em; margin:0 0 10px; }
+    .accent { color:#ff9b45; }
+    .intro { color:#bfa0e6; font-size:1.05rem; margin-bottom:36px; }
+    .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+    article { background:#24162e; border:1px solid #493652; border-radius:24px; padding:22px; }
+    article.recommended { border-color:#ff9b45; box-shadow:0 0 0 3px rgba(255,155,69,.13); }
+    img { background:#fff8ef; border-radius:22px; display:block; width:100%; }
+    h2 { margin:18px 0 7px; }
+    p { color:#c7b8cb; line-height:1.5; }
+    small { color:#ff9b45; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pakka Na<span class="accent">?</span> logo directions</h1>
+    <p class="intro">Three simple vector marks using the current purple and orange system.</p>
+    <section class="grid">
+      <article class="recommended">
+        <small>Recommended</small>
+        <img src="../static/brand/logo-option-a-speech-pakka.svg" alt="Speech bubble question mark logo">
+        <h2>A. Spoken Pakka</h2>
+        <p>The clearest link to a voice conversation and the name “Pakka Na?”. Friendly, distinct and easy to recognize at small sizes.</p>
+      </article>
+      <article>
+        <small>Formal</small>
+        <img src="../static/brand/logo-option-b-pn-seal.svg" alt="P seal logo">
+        <h2>B. Pakka seal</h2>
+        <p>The selected direction. A single P keeps the seal bold and readable, while the orange tick communicates a confirmed Pakka.</p>
+      </article>
+      <article>
+        <small>Technical</small>
+        <img src="../static/brand/logo-option-c-voice-check.svg" alt="Voice waveform check logo">
+        <h2>C. Voice confirmed</h2>
+        <p>Directly expresses speech becoming confirmation. Modern, though visually busier than option A on a small phone header.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

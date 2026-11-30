@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pakka
+      POSTGRES_USER: pakka
+      POSTGRES_PASSWORD: pakka_local
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pakka -d pakka"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - pakka_postgres:/var/lib/postgresql/data
+
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://pakka:pakka_local@db:5432/pakka
+      DJANGO_SECRET_KEY: local-compose-secret
+      DJANGO_DEBUG: "1"
+      ALLOWED_HOSTS: "*"
+      AI_MODE: rules
+    ports:
+      - "8080:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pakka_postgres:

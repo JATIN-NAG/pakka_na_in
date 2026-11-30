@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ record.short_id }} · Pakka Na?{% endblock %}
+{% block body_class %}with-action-dock capture-page{% endblock %}
+{% block content %}
+  <section
+    class="capture-shell"
+    id="capture-app"
+    data-save-url="{% url 'save_transcript' record.id %}"
+    data-review-url="{% url 'review' record.id %}"
+    data-language="{{ profile.preferred_language }}"
+  >
+    <div class="capture-heading">
+      <div>
+        <span class="eyebrow">{{ record.short_id }}</span>
+        <h1>Conversation</h1>
+      </div>
+      <span class="status-pill" id="voice-status">Ready</span>
+    </div>
+
+    <div class="privacy-strip">
+      <span class="privacy-dot"></span>
+      Transcript is saved. Audio is not stored by Pakka Na?
+    </div>
+
+    <label class="transcript-card">
+      <span>Live transcript</span>
+      <textarea id="transcript" rows="14" placeholder="Tap Talk and place the phone between you and the customer. You can also type here if the microphone is unavailable.">{{ record.transcript }}</textarea>
+      <small id="save-state">Saved</small>
+    </label>
+
+    <div class="listening-note" id="listening-note" hidden>
+      <span></span>
+      Listening on this phone
+    </div>
+  </section>
+
+  <nav class="action-dock" aria-label="Pakka controls">
+    <form method="post" action="{% url 'new_pakka' %}" id="new-pakka-form">
+      {% csrf_token %}
+      <input type="hidden" name="current_id" value="{{ record.id }}">
+      <button class="dock-action" type="submit">
+        <span class="dock-icon">+</span>
+        <span>New</span>
+      </button>
+    </form>
+
+    <button class="talk-action" type="button" id="voice-toggle">
+      <span class="mic-dot"></span>
+      <span id="voice-label">Talk</span>
+    </button>
+
+    <a class="dock-action" href="{% url 'review' record.id %}" id="review-link">
+      <span class="dock-icon review-icon">✓</span>
+      <span>Review</span>
+    </a>
+  </nav>
+  <div class="toast" id="pakka-toast" role="status" hidden>Two Pakkas heard · opening Review</div>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/voice.js' %}"></script>
+{% endblock %}

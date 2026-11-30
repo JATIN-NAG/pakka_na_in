@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Pakka Na P seal</title>
+  <desc id="desc">Circular purple seal with a P initial and an orange confirmation tick</desc>
+  <rect width="512" height="512" rx="128" fill="#fff8ef"/>
+  <circle cx="256" cy="256" r="188" fill="#5b2a86"/>
+  <circle cx="256" cy="256" r="155" fill="none" stroke="#bfa0e6" stroke-width="5"/>
+  <text x="248" y="319" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="210" font-weight="800" fill="#fff8ef">P</text>
+  <circle cx="375" cy="366" r="68" fill="#ff9b45"/>
+  <path d="M342 366l23 23 46-52" fill="none" stroke="#24162c" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

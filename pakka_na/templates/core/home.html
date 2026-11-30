@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ profile.business_name }} · Pakka Na?{% endblock %}
+{% block content %}
+  <section class="home-hero">
+    <h1>Talk business. Make it Pakka.</h1>
+    <p>Say it. Count on it.</p>
+    <form method="post" action="{% url 'new_pakka' %}">
+      {% csrf_token %}
+      <button class="primary start-pakka" type="submit">
+        <span class="plus">+</span>
+        Start a Pakka
+      </button>
+    </form>
+  </section>
+
+  <section class="recent-section">
+    <div class="section-heading">
+      <h2>Recent Pakkas</h2>
+      <a class="text-link" href="{% url 'all_pakkas' %}">Show all</a>
+    </div>
+    {% if records %}
+      <div class="record-list">
+        {% for record in records %}
+          <a class="record-card" href="{% url 'review' record.id %}">
+            <div>
+              <strong>{{ record.display_title }}</strong>
+              <small>{{ record.short_id }}{% if record.revision > 1 %} · Revision {{ record.revision }}{% endif %}</small>
+            </div>
+            <div class="record-status">
+              {% if record.agreed_while_talking %}
+                <span class="agreed-mini">Agreed while talking</span>
+              {% else %}
+                <span>{{ record.get_status_display }}</span>
+              {% endif %}
+              <small>{{ record.updated_at|timesince }} ago</small>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state card">
+        <p>Your completed conversations will appear here.</p>
+      </div>
+    {% endif %}
+  </section>
+
+{% endblock %}

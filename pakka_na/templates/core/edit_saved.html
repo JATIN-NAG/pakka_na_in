@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ record.short_id }}{% endblock %}
+{% block content %}
+  <section class="intro-block compact">
+    <span class="eyebrow">{{ record.short_id }}</span>
+    <h1>Edit saved record</h1>
+    <p>This creates a new version. The original conversation and earlier version remain preserved.</p>
+  </section>
+
+  <form method="post" class="stacked-form card">
+    {% csrf_token %}
+    {% for key, item in rows %}
+      <label>
+        {{ item.label }}
+        <textarea name="value_{{ key }}" rows="2">{{ item.value }}</textarea>
+      </label>
+    {% endfor %}
+    <button class="primary wide" type="submit">Save corrected record</button>
+    <a class="text-link centered" href="{% url 'review' record.id %}">Cancel</a>
+  </form>
+{% endblock %}

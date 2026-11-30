@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Pakka Na speech mark</title>
+  <desc id="desc">Purple speech bubble with an orange question mark and confirmation dot</desc>
+  <defs>
+    <linearGradient id="bubble" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6f3aa0"/>
+      <stop offset="1" stop-color="#4b1f73"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="#fff8ef"/>
+  <path d="M96 112c0-35 29-64 64-64h192c35 0 64 29 64 64v176c0 35-29 64-64 64H237l-91 76c-16 13-40 2-40-19v-57c-7-4-10-6-10-6V112z" fill="url(#bubble)"/>
+  <path d="M226 155c8-38 38-60 78-60 47 0 80 28 80 69 0 31-16 49-42 66-22 14-29 25-29 47v8h-55v-13c0-33 13-52 42-71 19-12 27-21 27-36 0-16-12-27-31-27-19 0-31 11-35 31l-35-14z" fill="#ff9b45"/>
+  <circle cx="285" cy="316" r="31" fill="#ff9b45"/>
+</svg>

@@ -1,0 +1,77 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF8EF">
+  <title>{% block title %}Pakka Na?{% endblock %}</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("pakka-theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) { /* use the device theme */ }
+    }());
+  </script>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="topbar">
+    <a class="wordmark" href="{% url 'home' %}" aria-label="Pakka Na home">
+      <span class="wordmark-copy">Pakka Na<span>?</span></span>
+    </a>
+    {% if profile %}
+      <details class="profile-menu">
+        <summary class="profile-avatar" aria-label="Open profile menu">
+          {{ profile.owner_name|default:profile.business_name|slice:":1"|upper }}
+        </summary>
+        <div class="profile-popover">
+          <div class="profile-identity">
+            <span class="profile-avatar large">{{ profile.owner_name|default:profile.business_name|slice:":1"|upper }}</span>
+            <div>
+              <strong>{{ profile.owner_name|default:profile.business_name }}</strong>
+              <small>{{ profile.business_name }}</small>
+            </div>
+          </div>
+          <nav aria-label="Profile options">
+            <a href="{% url 'home' %}"><span>Home</span><small>Start or continue a Pakka</small></a>
+            <a href="{% url 'all_pakkas' %}"><span>All Pakkas</span><small>Every conversation</small></a>
+            <a href="{% url 'edit_business' %}"><span>Edit business profile</span><small>Name, work and language</small></a>
+            <a href="{% url 'edit_fields' %}"><span>Edit Pakka Points</span><small>Fields and required details</small></a>
+          </nav>
+          <div class="theme-control">
+            <div>
+              <span>Dark mode</span>
+              <small>Switch light and dark</small>
+            </div>
+            <button class="theme-switch" type="button" id="theme-toggle" role="switch" aria-checked="false" aria-label="Use dark mode">
+              <span></span>
+            </button>
+          </div>
+          <form method="post" action="{% url 'switch_profile' %}" class="switch-profile-form">
+            {% csrf_token %}
+            <button type="submit">Switch profile</button>
+          </form>
+        </div>
+      </details>
+    {% endif %}
+  </header>
+
+  {% if messages %}
+    <div class="messages" aria-live="polite">
+      {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{% static 'js/theme.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

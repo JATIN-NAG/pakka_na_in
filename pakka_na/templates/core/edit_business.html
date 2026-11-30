@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Edit business · Pakka Na?{% endblock %}
+{% block content %}
+  <section class="intro-block compact">
+    <span class="eyebrow">Profile</span>
+    <h1>Edit business</h1>
+    <p>These details personalise your Pakka workspace and voice capture.</p>
+  </section>
+
+  <form method="post" class="stacked-form card">
+    {% csrf_token %}
+    <label>
+      Business name
+      <input name="business_name" value="{{ profile.business_name }}" required>
+    </label>
+    <label>
+      Your name <span class="optional">optional</span>
+      <input name="owner_name" value="{{ profile.owner_name }}">
+    </label>
+    <label>
+      Preferred language
+      <select name="preferred_language">
+        {% for code, label in languages %}
+          <option value="{{ code }}" {% if code == profile.preferred_language %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      What work do you do?
+      <textarea name="profession_description" rows="5" required>{{ profile.profession_description }}</textarea>
+    </label>
+    <button class="primary wide" type="submit">Save profile</button>
+    <a class="text-link centered" href="{% url 'home' %}">Cancel</a>
+  </form>
+{% endblock %}

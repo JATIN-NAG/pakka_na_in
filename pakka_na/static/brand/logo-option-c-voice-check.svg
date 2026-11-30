@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Pakka Na voice check</title>
+  <desc id="desc">Purple ring containing an orange voice waveform that resolves into a check</desc>
+  <rect width="512" height="512" rx="128" fill="#fff8ef"/>
+  <circle cx="256" cy="256" r="188" fill="#160d20"/>
+  <circle cx="256" cy="256" r="151" fill="none" stroke="#5b2a86" stroke-width="18"/>
+  <path d="M116 268h35l18-56 34 112 35-164 37 164 27-99 25 67 88-104" fill="none" stroke="#ff9b45" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M327 292l29 29 70-83" fill="none" stroke="#fff8ef" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Review {{ record.short_id }}{% endblock %}
+{% block body_class %}with-action-dock review-page{% endblock %}
+{% block content %}
+  <section class="review-heading">
+    <div>
+      <span class="eyebrow">{{ record.short_id }}{% if record.revision > 1 %} · Revision {{ record.revision }}{% endif %}</span>
+      <h1>Review</h1>
+    </div>
+    <div class="completion-count">{{ captured_count }}/{{ rows|length }}</div>
+  </section>
+
+  {% if record.agreed_while_talking %}
+    <div class="agreed-badge">
+      <span>✓</span>
+      Agreed while talking
+    </div>
+  {% endif %}
+
+  {% if record.edited_after_conversation %}
+    <div class="warning-card">
+      Edited after conversation · customer confirmation pending
+    </div>
+  {% endif %}
+
+  {% if missing %}
+    <section class="missing-card">
+      <span class="eyebrow">Still missing</span>
+      <h2>Say these before you finish</h2>
+      <ul>
+        {% for item in missing %}
+          <li>{{ item.label }}</li>
+        {% endfor %}
+      </ul>
+      <p>Tap Resume, say the missing details naturally, then return to Review.</p>
+    </section>
+  {% else %}
+    <div class="ready-strip">All required Pakka Points are captured.</div>
+  {% endif %}
+
+  <section
+    class="pakka-slip"
+    id="summary-speaker"
+    data-summary="{{ summary_text }}"
+    data-language="{{ profile.preferred_language }}"
+    tabindex="0"
+    role="button"
+    aria-label="Tap to hear this summary"
+  >
+    <div class="slip-header">
+      <div>
+        <span class="eyebrow">Pakka Summary</span>
+        <h2>{{ record.short_id }}</h2>
+      </div>
+      <span class="speaker-mark">↗</span>
+    </div>
+    {% for item in rows %}
+      <div class="summary-row {% if item.required and not item.value %}missing{% endif %}">
+        <span>{{ item.label }}{% if item.required %}<sup>*</sup>{% endif %}</span>
+        {% if item.value %}
+          <strong>{{ item.value }}</strong>
+        {% else %}
+          <strong>Not mentioned</strong>
+        {% endif %}
+      </div>
+    {% endfor %}
+    <p class="tap-to-hear">Tap this slip to hear it aloud</p>
+  </section>
+
+  {% if record.status == "saved" %}
+    <a class="secondary wide edit-later" href="{% url 'edit_saved' record.id %}">Edit saved record</a>
+  {% endif %}
+
+  <p class="mode-note">Summary prepared in {{ extraction_mode }} mode. Missing facts are never invented.</p>
+
+  <nav class="action-dock" aria-label="Pakka controls">
+    <form method="post" action="{% url 'new_pakka' %}">
+      {% csrf_token %}
+      <input type="hidden" name="current_id" value="{{ record.id }}">
+      <button class="dock-action" type="submit">
+        <span class="dock-icon">+</span>
+        <span>New</span>
+      </button>
+    </form>
+    {% if record.status == "saved" %}
+      <a class="talk-action resume-link" href="{% url 'home' %}">
+        <span class="mic-dot"></span>
+        <span>Done</span>
+      </a>
+    {% else %}
+      <a class="talk-action resume-link" href="{% url 'capture' record.id %}">
+        <span class="mic-dot"></span>
+        <span>Resume</span>
+      </a>
+    {% endif %}
+    <span class="dock-action active">
+      <span class="dock-icon review-icon">✓</span>
+      <span>Review</span>
+    </span>
+  </nav>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/review.js' %}"></script>
+{% endblock %}

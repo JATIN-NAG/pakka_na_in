@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Teach Pakka Na?{% endblock %}
+{% block body_class %}setup-page{% endblock %}
+{% block content %}
+  {% if stage == "describe" %}
+    <section class="intro-block">
+      <span class="eyebrow">One-time setup</span>
+      <h1>Teach Pakka Na? your work.</h1>
+      <p>Describe your business once. Every future conversation will capture the details that matter to you.</p>
+    </section>
+
+    <form method="post" class="stacked-form card" id="describe-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="suggest">
+      <label>
+        Business name
+        <input name="business_name" value="{{ business_name|default:'' }}" required placeholder="Shambu Jewellers">
+      </label>
+      <label>
+        Your name
+        <input value="{{ owner_name }}" disabled>
+      </label>
+      <label>
+        Preferred language
+        <select name="preferred_language">
+          {% for code, label in languages %}
+            <option value="{{ code }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Describe your work in two lines
+        <textarea id="profession-input" name="profession_description" rows="3" required placeholder="I run a jewellery repair shop. I record the item, repair requested, price, advance and collection date.">{{ profession_description|default:'' }}</textarea>
+      </label>
+      <button class="secondary voice-setup" type="button" id="setup-dictate">Speak this instead</button>
+      <button class="primary wide" type="submit">Create my Pakka Points</button>
+    </form>
+  {% else %}
+    <section class="intro-block compact">
+      <span class="eyebrow">Your reusable template</span>
+      <h1>What should Pakka Na? capture?</h1>
+      <p>Everything starts optional. Turn on Required only for details you never want missed.</p>
+    </section>
+
+    <form method="post" class="card field-builder" id="field-builder">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="save">
+      <input type="hidden" name="business_name" value="{{ business_name }}">
+      <input type="hidden" name="owner_name" value="{{ owner_name }}">
+      <input type="hidden" name="preferred_language" value="{{ preferred_language }}">
+      <input type="hidden" name="profession_description" value="{{ profession_description }}">
+
+      <div class="field-list" id="field-list">
+        {% for label in suggestions %}
+          <div class="field-row">
+            <input name="field_label" value="{{ label }}" aria-label="Field name">
+            <label class="required-toggle">
+              <input type="checkbox" name="required_field" value="{{ forloop.counter0 }}">
+              <span>Required</span>
+            </label>
+          </div>
+        {% endfor %}
+      </div>
+
+      <button type="button" class="secondary wide" id="add-field">+ New field</button>
+      <button type="submit" class="primary wide">Finish setup</button>
+      <p class="microcopy">Suggested using {{ suggestion_mode }} mode. You can change these later.</p>
+    </form>
+  {% endif %}
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/setup.js' %}"></script>
+{% endblock %}
